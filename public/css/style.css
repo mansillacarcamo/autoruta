@@ -279,20 +279,6 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
   transform: skewX(-20deg); animation: promo-brillo 3s ease-in-out infinite;
 }
-/* Promo del sistema Gestión Automotriz (ancho completo; desde tablet los 3 puntos van en fila) */
-.promo-sistema { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 24px; }
-.promo-sistema-logo { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 8px; }
-.promo-sistema h2 { font-size: 22px; }
-.promo-sistema-lista { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; text-align: left; max-width: 420px; }
-.promo-sistema-lista li { display: flex; gap: 12px; align-items: flex-start; }
-.promo-sistema-lista strong { display: block; color: #fff; font-size: 15px; }
-.promo-sistema-lista span { color: #cfcfcf; font-size: 14px; }
-.promo-sistema-icono {
-  flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(217,7,24,.15); border: 1px solid rgba(217,7,24,.45);
-}
-.promo-sistema-icono svg { width: 22px; height: 22px; fill: none; stroke: #ff4d55; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 900px) { .promo-sistema-lista { grid-template-columns: repeat(3, 1fr); max-width: 960px; gap: 28px; } }
 .btn-brillo { position: relative; overflow: hidden; animation: brillo-pulso 2s ease-in-out infinite; transition: transform .15s; }
 .btn-brillo:hover { transform: scale(1.06); }
 .btn-brillo::after {
