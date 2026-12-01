@@ -820,7 +820,8 @@ class AutoRutaTest extends TestCase
     public function test_slider_publicitario_del_inicio(): void
     {
         // Sin avisos: se muestra la invitación a publicar.
-        $this->get('/')->assertSee('¿Tienes un vehículo para vender?')->assertDontSee('data-slider-pub', false);
+        $this->get('/')->assertSee('¿Tienes un vehículo para vender?')->assertDontSee('data-slider-pub', false)
+            ->assertSee('¿Buscas un sistema para tu automotora? ¡Lo tenemos!')->assertSee('logo-gestion-automotriz.png', false);
 
         $negocio = \App\Models\Anunciante::create(['nombre_negocio' => 'Slider', 'rubro' => 'taller', 'descripcion' => '', 'estado' => 'activo', 'publicado_en' => now()]);
         $tercero = $negocio->banners()->create(['tipo_medio' => 'imagen', 'archivo' => 's3.jpg', 'link_url' => 'https://ejemplo.cl', 'posicion' => 'slider_3']);
@@ -967,7 +968,8 @@ class AutoRutaTest extends TestCase
         $admin = User::where('usuario', 'cesar')->firstOrFail();
 
         // Sin banners extra: solo el diseño de AutoRuta, sin slider.
-        $this->get('/')->assertSee('img/banner-portada.jpg', false)->assertDontSee('slider-portada', false);
+        $this->get('/')->assertSee('img/banner-portada.jpg', false)->assertDontSee('slider-portada', false)
+            ->assertSee('class="hero"', false)->assertSee('Tu próximo auto');
 
         // Banner con link y versión celular.
         $this->actingAs($admin)->post('/admin/portada', [

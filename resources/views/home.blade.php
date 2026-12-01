@@ -28,7 +28,8 @@
 {{-- Banner principal: el diseño de AutoRuta va siempre primero; si en Admin > Portada se agregaron banners,
      se arma un slider (cada 6 s, con flechas, puntos y deslizar con el dedo). --}}
 <section class="portada-banner">
-  @php($bannerAutoruta = '<picture><source media="(max-width: 700px)" srcset="' . asset('img/banner-portada-movil.jpg') . '"><img src="' . asset('img/banner-portada.jpg') . '" width="2087" height="753" fetchpriority="high" alt="AutoRuta: ¿Buscas un auto o quieres vender? Esta es tu opción. www.autoruta.cl"></picture>')
+  {{-- Diseño anterior (imagen fija): img/banner-portada.jpg y banner-portada-movil.jpg; se sigue usando como og:image. --}}
+  @php($bannerAutoruta = view('partials.portada-hero', ['ultimos' => $ultimos])->render())
   @if ($portada->isEmpty())
     {!! $bannerAutoruta !!}
   @else

@@ -65,6 +65,77 @@ img { max-width: 100%; display: block; }
 /* Banner de portada completo + franja con el buscador debajo */
 .portada-banner { position: relative; overflow: hidden; background: var(--carbon); aspect-ratio: 2087 / 753; }
 .portada-banner picture, .portada-banner > picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Banner principal en HTML (partials/portada-hero): todo se mide en cqw para escalar como una imagen 2087 × 753 */
+.hero {
+  position: relative; height: 100%; container-type: inline-size; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: 54% 46%; align-items: center; color: #fff;
+  background: radial-gradient(ellipse at 78% 50%, #3a0a10 0%, transparent 55%), linear-gradient(120deg, var(--carbon) 0%, var(--carbon-claro) 60%, #1b0609 100%);
+}
+.hero-fondo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-luz { position: absolute; height: 1.2cqw; width: 70cqw; border-radius: 999px; transform: rotate(-18deg); filter: blur(.4cqw);
+  background: linear-gradient(90deg, transparent, var(--acento), #ff5a5f, transparent); opacity: .55; animation: hero-luz 7s linear infinite; }
+.hero-luz-1 { top: 18%; left: 40%; }
+.hero-luz-2 { top: 78%; left: 30%; height: .6cqw; opacity: .35; animation-duration: 10s; animation-delay: -4s; }
+.hero-ruta { position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 4cqw, transparent 4cqw 8cqw) center 70% / 100% .35cqw no-repeat,
+              linear-gradient(180deg, transparent, rgba(0,0,0,.55));
+  animation: hero-ruta 1.6s linear infinite; }
+@keyframes hero-luz { from { translate: -40cqw 0; } to { translate: 40cqw 0; } }
+@keyframes hero-ruta { from { background-position: 0 70%, 0 0; } to { background-position: -8cqw 70%, 0 0; } }
+
+.hero-texto { padding: 0 2cqw 0 6cqw; }
+.hero-etiqueta { display: inline-flex; align-items: center; gap: .5cqw; padding: .45cqw 1.1cqw; border-radius: 999px; font-size: 1.05cqw; font-weight: 700; letter-spacing: .08cqw; text-transform: uppercase;
+  background: rgba(217,7,24,.15); border: 1px solid rgba(217,7,24,.5); color: #ff8a90; }
+.hero-etiqueta svg { width: 1.2cqw; height: 1.2cqw; fill: currentColor; }
+.hero-titulo { margin: .9cqw 0 0; font-size: 4cqw; line-height: 1.02; font-weight: 900; letter-spacing: -.08cqw; color: #fff; }
+.hero-titulo span { color: var(--acento); background: linear-gradient(90deg, #ff3a45, var(--acento)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-bajada { margin: .8cqw 0 0; max-width: 40cqw; font-size: 1.25cqw; line-height: 1.45; color: #cfcfd6; }
+.hero-bajada strong { color: #fff; }
+
+.hero-buscador { display: flex; align-items: center; gap: .8cqw; margin-top: 1.4cqw; max-width: 40cqw; padding: .45cqw .45cqw .45cqw 1.3cqw; border-radius: 999px; background: #fff; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.4); }
+.hero-buscador svg { flex-shrink: 0; width: 1.6cqw; height: 1.6cqw; fill: none; stroke: #737373; stroke-width: 2.4; stroke-linecap: round; }
+.hero-buscador input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.3cqw; color: #171717; padding: .5cqw 0; }
+.hero-buscador button { border: 0; border-radius: 999px; padding: .85cqw 2cqw; background: var(--acento); color: #fff; font: inherit; font-size: 1.2cqw; font-weight: 700; cursor: pointer; transition: background .15s; }
+.hero-buscador button:hover { background: var(--acento-oscuro); }
+
+.hero-botones { display: none; gap: 1cqw; margin-top: 1.4cqw; }
+.hero-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; font-weight: 800; padding: 1cqw 2.2cqw; font-size: 1.25cqw; transition: transform .15s; }
+.hero-btn:hover { transform: scale(1.04); }
+.hero-btn-rojo { background: var(--acento); color: #fff; }
+.hero-btn-claro { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+.hero-datos { list-style: none; display: flex; gap: 2.4cqw; margin: 1.4cqw 0 0; padding: 0; font-size: 1.05cqw; color: #a3a3ad; }
+.hero-datos li { display: flex; flex-direction: column; }
+.hero-datos strong { font-size: 1.6cqw; color: #fff; font-weight: 800; line-height: 1.1; }
+
+.hero-collage { position: relative; height: 100%; }
+.hero-auto { position: absolute; overflow: hidden; border-radius: 1.2cqw; background: var(--carbon-claro); border: .25cqw solid rgba(255,255,255,.9);
+  box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.55); animation: hero-flota 6s ease-in-out infinite; }
+.hero-auto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-auto-pie { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: .8cqw;
+  padding: 2.5cqw 1.1cqw .9cqw; background: linear-gradient(180deg, transparent, rgba(0,0,0,.85)); font-size: 1cqw; }
+.hero-auto-pie span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #e5e5e5; }
+.hero-auto-pie strong { flex-shrink: 0; padding: .3cqw .8cqw; border-radius: 999px; background: var(--acento); color: #fff; font-size: 1.05cqw; }
+.hero-auto-1 { width: 27cqw; height: 19cqw; top: 8cqw; left: 6cqw; z-index: 2; rotate: -3deg; }
+.hero-auto-2 { width: 18cqw; height: 12.5cqw; top: 2.2cqw; right: 3cqw; z-index: 1; rotate: 5deg; animation-delay: -2s; }
+.hero-auto-3 { width: 17cqw; height: 12cqw; bottom: 2.4cqw; right: 2cqw; z-index: 3; rotate: 3deg; animation-delay: -4s; }
+.hero-auto-vacio { display: grid; place-items: center; background: var(--carbon); }
+.hero-auto-vacio img { width: 70%; height: auto; object-fit: contain; }
+@keyframes hero-flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.8cqw; } }
+@media (prefers-reduced-motion: reduce) { .hero-luz, .hero-ruta, .hero-auto { animation: none; } }
+
+/* Celular: el banner es bajito, así que se deja título + botones y un solo auto */
+@container (max-width: 700px) {
+  .hero { grid-template-columns: 60% 40%; }
+  .hero-texto { padding: 0 0 0 5cqw; }
+  .hero-etiqueta, .hero-bajada, .hero-buscador, .hero-datos { display: none; }
+  .hero-titulo { margin: 0; font-size: 5.4cqw; }
+  .hero-botones { display: flex; margin-top: 2.6cqw; gap: 1.6cqw; }
+  .hero-btn { padding: 1.5cqw 2.6cqw; font-size: 2.8cqw; }
+  .hero-auto-2, .hero-auto-3, .hero-auto-pie { display: none; }
+  .hero-auto-1 { width: 32cqw; height: 24cqw; top: 6cqw; left: 2cqw; border-radius: 2.4cqw; border-width: .5cqw; }
+}
+
 .solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero h1 { font-size: 40px; margin: 0; max-width: 640px; line-height: 1.15; }
 @media (max-width: 700px) { .hero { padding: 56px 0; background-size: cover, 90%; background-position: center, center bottom; } .hero h1 { font-size: 28px; } }
@@ -208,6 +279,21 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
   transform: skewX(-20deg); animation: promo-brillo 3s ease-in-out infinite;
 }
+/* Promo doble: publicar gratis + sistema Gestión Automotriz (lado a lado desde tablet) */
+.promo-doble { display: grid; gap: 20px; }
+@media (min-width: 900px) { .promo-doble { grid-template-columns: 1fr 1fr; } }
+.promo-doble .promo { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 24px; }
+.promo-sistema-logo { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 8px; }
+.promo-sistema h2 { font-size: 22px; }
+.promo-sistema-lista { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; text-align: left; max-width: 420px; }
+.promo-sistema-lista li { display: flex; gap: 12px; align-items: flex-start; }
+.promo-sistema-lista strong { display: block; color: #fff; font-size: 15px; }
+.promo-sistema-lista span { color: #cfcfcf; font-size: 14px; }
+.promo-sistema-icono {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(217,7,24,.15); border: 1px solid rgba(217,7,24,.45);
+}
+.promo-sistema-icono svg { width: 22px; height: 22px; fill: none; stroke: #ff4d55; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .btn-brillo { position: relative; overflow: hidden; animation: brillo-pulso 2s ease-in-out infinite; transition: transform .15s; }
 .btn-brillo:hover { transform: scale(1.06); }
 .btn-brillo::after {
