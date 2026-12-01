@@ -280,8 +280,7 @@ img { max-width: 100%; display: block; }
   transform: skewX(-20deg); animation: promo-brillo 3s ease-in-out infinite;
 }
 /* Promo del sistema Gestión Automotriz (ancho completo; desde tablet los 3 puntos van en fila) */
-.promo-doble { display: grid; gap: 20px; }
-.promo-doble .promo { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 24px; }
+.promo-sistema { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 24px; }
 .promo-sistema-logo { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 8px; }
 .promo-sistema h2 { font-size: 22px; }
 .promo-sistema-lista { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; text-align: left; max-width: 420px; }

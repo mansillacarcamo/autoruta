@@ -10,7 +10,6 @@
 @endphp
 <section class="seccion contenedor">
   @if ($slides->isEmpty())
-    <div class="promo-doble">
       @php
           $waSistema = 'https://wa.me/' . preg_replace('/\D/', '', config('autoruta.contacto_whatsapp'))
               . '?text=' . rawurlencode('Hola, quiero información del sistema Gestión Automotriz para mi automotora.');
@@ -35,7 +34,6 @@
         </ul>
         <a href="{{ $waSistema }}" target="_blank" rel="noopener" class="btn btn-acento promo-boton">Quiero el sistema →</a>
       </div>
-    </div>
   @else
     <div class="slider-pub" data-slider-pub aria-roledescription="carrusel" aria-label="Publicidad">
       <div class="slider-pub-pista">
