@@ -820,15 +820,15 @@ class AutoRutaTest extends TestCase
     public function test_slider_publicitario_del_inicio(): void
     {
         // Sin avisos: se muestra la invitación a publicar.
-        $this->get('/')->assertSee('¿Tienes un vehículo para vender?')->assertDontSee('data-slider-pub', false)
-            ->assertSee('¿Buscas un sistema para tu automotora? ¡Lo tenemos!')->assertSee('logo-gestion-automotriz.png', false);
+        $this->get('/')->assertSee('¿Buscas un sistema para tu automotora? ¡Lo tenemos!')->assertDontSee('data-slider-pub', false)
+            ->assertSee('logo-gestion-automotriz.png', false)->assertDontSee('¿Tienes un vehículo para vender?');
 
         $negocio = \App\Models\Anunciante::create(['nombre_negocio' => 'Slider', 'rubro' => 'taller', 'descripcion' => '', 'estado' => 'activo', 'publicado_en' => now()]);
         $tercero = $negocio->banners()->create(['tipo_medio' => 'imagen', 'archivo' => 's3.jpg', 'link_url' => 'https://ejemplo.cl', 'posicion' => 'slider_3']);
         $primero = $negocio->banners()->create(['tipo_medio' => 'imagen', 'archivo' => 's1.jpg', 'link_url' => 'https://ejemplo.cl', 'posicion' => 'slider_1']);
 
         // Con avisos: el slider reemplaza la invitación, en orden de posición, con flechas y puntos.
-        $html = $this->get('/')->assertOk()->assertDontSee('¿Tienes un vehículo para vender?')->getContent();
+        $html = $this->get('/')->assertOk()->assertDontSee('¿Buscas un sistema para tu automotora?')->getContent();
         $this->assertSame(2, substr_count($html, 'class="slider-pub-slide"'));
         $this->assertLessThan(strpos($html, route('publicidad.clic', $tercero)), strpos($html, route('publicidad.clic', $primero)));
         $this->assertStringContainsString('slider-pub-flecha', $html);
@@ -840,7 +840,7 @@ class AutoRutaTest extends TestCase
         // Negocio pausado: vuelve la invitación.
         $negocio->update(['estado' => 'pausado']);
         auth()->logout();
-        $this->get('/')->assertSee('¿Tienes un vehículo para vender?');
+        $this->get('/')->assertSee('¿Buscas un sistema para tu automotora?');
     }
 
     public function test_banner_con_imagen_y_video_que_se_alternan(): void
